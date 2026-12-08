@@ -214,3 +214,7 @@
 - Schedule Mode prints only the Routing Forms, still grouped by provider (screen order) and by time; the Provider Cover Page is gone (types, PDF drawing, planning, and the chooser text). Tests updated.
 - Built-in form `form/Routing Form 2026-11-19 (edited).xlsx`: the top line reads "Appointment Time:_________   Room_______" (one cell, H1, so the Appointment Time text is not clipped by a cell to its right); "____TOT   _____IFD" in J41. Every other label is where it was. Template "Routing Form 2026-11-19": appointmentTime maxWidth 44 so a time never runs into Room.
 - The user first wanted Room "right at the edge of the page"; printers can't print within about 0.17 to 0.25 inch of the edge, and a sheet row can't sit above row 1, so it was kept on the top line.
+
+## W/out C (2026-12-08, committed, not yet released)
+- Built-in form `form/Routing Form 2026-12-08 (edited).xlsx`: J36 reads "____VF 10-2  24-2 W/out C" (one space before W/out C; the gap between 10-2 and 24-2 is non-breaking spaces, kept). It ends at x 587, inside the 594 right margin. Nothing else moved; template renamed "Routing Form 2026-12-08". Sample print checked.
+- Gotcha: some cells use non-breaking spaces (char 160), so match sheet text by its words, not exact spaces.
